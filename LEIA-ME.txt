@@ -1,0 +1,66 @@
+POLAR DRINKS — PRIMEIRA VERSÃO DO CATÁLOGO
+=============================================
+
+O que está pronto
+- Catálogo responsivo para celular e computador.
+- Identidade visual azul-gelo/tropical baseada no mascote enviado.
+- Cards com foto, nome, ingredientes, preço e categoria.
+- Filtros "Todos", "Com álcool" e "Sem álcool".
+- Botão de pedido que abre o WhatsApp (15) 99621-5800.
+- Painel administrativo em /admin.html com login, cadastro, edição, ocultar/ativar e exclusão.
+- Fotos dos produtos enviadas pelo painel.
+
+IMPORTANTE
+Esta pasta contém o site inicial. Para que o login e os cadastros funcionem de verdade,
+é necessário conectar um projeto Supabase e publicar o site. Não existe senha administrativa
+pré-configurada. A autenticação é feita pelo Supabase.
+
+PASSO 1 — Criar o banco gratuito
+1. Crie uma conta em https://supabase.com e crie um projeto.
+2. No painel do projeto, abra SQL Editor > New query.
+3. Copie e execute todo o conteúdo do arquivo supabase.sql.
+4. Vá em Storage e crie um bucket chamado: drink-photos
+5. Marque o bucket como Public.
+6. Em Storage > Policies, permita SELECT público e INSERT/UPDATE/DELETE para usuários autenticados.
+   Se precisar, use as políticas sugeridas na documentação do Supabase.
+
+PASSO 2 — Criar seu acesso de administrador
+1. No Supabase, abra Authentication > Users.
+2. Adicione um usuário com seu e-mail e uma senha forte.
+3. Confirme o usuário, se o painel solicitar.
+4. Use esse e-mail e senha em /admin.html.
+   Não compartilhe a senha com clientes.
+
+PASSO 3 — Conectar o site ao banco
+1. No Supabase, abra Project Settings > API.
+2. Copie Project URL e a chave anon/public (NÃO copie service_role).
+3. Abra config.js e cole os valores entre as aspas:
+   SUPABASE_URL = "https://SEU-PROJETO.supabase.co"
+   SUPABASE_ANON_KEY = "SUA_CHAVE_ANON_PUBLICA"
+4. Salve o arquivo.
+
+PASSO 4 — Testar localmente
+O site usa módulos JavaScript, então não abra index.html com duplo clique.
+Você pode publicar primeiro ou rodar um servidor local simples.
+Para testar com Python instalado, abra o terminal nesta pasta e execute:
+   python -m http.server 8000
+Depois acesse http://localhost:8000
+
+PASSO 5 — Publicar gratuitamente na Vercel
+1. Crie uma conta em https://vercel.com.
+2. Crie um repositório no GitHub e envie os arquivos desta pasta (todos).
+3. Na Vercel, escolha Add New > Project e importe o repositório.
+4. Framework Preset: Other. Build Command e Output Directory podem ficar vazios/padrão.
+5. Clique em Deploy.
+6. O endereço gratuito será parecido com polar-drinks.vercel.app (o nome exato depende da disponibilidade).
+7. Coloque https://SEU-ENDERECO.vercel.app na bio do Instagram.
+8. O painel administrativo fica em https://SEU-ENDERECO.vercel.app/admin.html
+
+ANTES DE LANÇAR
+- Cadastre os nomes, ingredientes, preços e fotos reais dos drinks.
+- Faça um pedido de teste pelo botão do WhatsApp.
+- Confira se o catálogo abre no celular.
+- Use uma senha forte e mantenha a chave service_role sempre privada.
+
+Observação: planos gratuitos podem ter limites e regras que mudam. O domínio .vercel.app é gratuito;
+domínio próprio não está incluído.

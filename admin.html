@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0878d1"><title>Administração | Polar Drinks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top"><a class="brand-mini" href="index.html"><img src="assets/logo-polar.webp" alt=""><span>POLAR<br><b>DRINKS</b></span></a><a href="index.html">← Ver catálogo</a></header>
+  <main class="admin-wrap">
+    <section class="admin-panel" id="login-panel">
+      <span class="eyebrow blue">ÁREA RESTRITA</span><h1>Painel <em>administrativo</em></h1>
+      <p>Entre com o e-mail e a senha de administrador cadastrados no Supabase.</p>
+      <form id="login-form" class="admin-form">
+        <label>E-mail<input type="email" id="email" autocomplete="username" required></label>
+        <label>Senha<input type="password" id="password" autocomplete="current-password" required></label>
+        <button class="primary-btn" type="submit">ENTRAR</button>
+      </form>
+      <p class="form-message" id="login-message"></p>
+    </section>
+
+    <section class="admin-panel" id="dashboard" hidden>
+      <div class="admin-heading"><div><span class="eyebrow blue">GERENCIE SEU CARDÁPIO</span><h1>Seus <em>drinks</em></h1></div><button class="outline-btn" id="logout">Sair</button></div>
+      <form id="drink-form" class="admin-form drink-form">
+        <input type="hidden" id="drink-id">
+        <label>Nome do drink<input id="drink-name" maxlength="70" required placeholder="Ex.: Copão Tropical"></label>
+        <label>Categoria<select id="drink-category"><option>Com álcool</option><option>Sem álcool</option></select></label>
+        <label>Ingredientes<textarea id="drink-ingredients" rows="3" required placeholder="Ex.: morango, leite condensado e gelo"></textarea></label>
+        <label>Preço (R$)<input id="drink-price" type="number" min="0" step="0.01" required placeholder="18,00"></label>
+        <label class="file-label">Foto do drink<input id="drink-photo" type="file" accept="image/*"><small>JPG, PNG ou WEBP. Se não enviar uma nova foto ao editar, a atual será mantida.</small></label>
+        <div class="form-actions"><button class="primary-btn" type="submit" id="save-drink">SALVAR DRINK</button><button class="outline-btn" type="button" id="cancel-edit" hidden>Cancelar edição</button></div>
+      </form>
+      <p class="form-message" id="admin-message"></p>
+      <h2 class="list-title">Drinks cadastrados</h2>
+      <div id="admin-list" class="admin-list"></div>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

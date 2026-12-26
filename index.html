@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0878d1">
+  <meta name="description" content="Conheça o cardápio da Polar Drinks. Sabores que vão te conquistar!">
+  <title>Polar Drinks | Cardápio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar">
+      <a class="brand-mini" href="#"><img src="assets/logo-polar.webp" alt="Mascote Polar Drinks"><span>POLAR<br><b>DRINKS</b></span></a>
+      <a class="instagram" href="https://www.instagram.com/polardrinks3/" target="_blank" rel="noopener">Instagram ↗</a>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <span class="eyebrow">REFRESCÂNCIA EM CADA GOLE</span>
+        <h1>Seu próximo<br><em>drink favorito</em><br>está aqui.</h1>
+        <p>Copões com e sem álcool. Sabores que vão te conquistar!</p>
+        <a class="primary-btn" href="#cardapio">VER CARDÁPIO <span>↓</span></a>
+      </div>
+      <div class="hero-mascot"><img src="assets/logo-polar.webp" alt="Urso polar da Polar Drinks"><span class="ice-badge">GELADO<br>NO PONTO ❄</span></div>
+    </div>
+    <div class="wave"></div>
+  </header>
+
+  <main>
+    <section class="section intro" id="cardapio">
+      <span class="eyebrow blue">ESCOLHA O SEU</span>
+      <h2>Cardápio <em>Polar</em></h2>
+      <p class="section-lead">Encontre seu sabor preferido e peça pelo WhatsApp.</p>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Todos">Todos</button>
+        <button class="filter" data-category="Com álcool">Com álcool</button>
+        <button class="filter" data-category="Sem álcool">Sem álcool</button>
+      </div>
+      <div class="drink-grid" id="drink-grid">
+        <div class="loading-card">Carregando nossos drinks...</div>
+      </div>
+      <p class="empty-note" id="empty-note" hidden>Nenhum drink cadastrado nesta categoria ainda. Em breve teremos novidades!</p>
+    </section>
+    <section class="callout">
+      <div><span class="eyebrow">BATEU A VONTADE?</span><h2>Seu momento merece<br><em>um Polar Drink.</em></h2></div>
+      <a class="primary-btn light" href="https://wa.me/5515996215800?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20da%20Polar%20Drinks." target="_blank" rel="noopener">FAZER PEDIDO ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#"><img src="assets/logo-polar.webp" alt=""><strong>POLAR DRINKS</strong></a>
+    <p>Sabores que vão te conquistar! 🐻‍❄️</p>
+    <div class="footer-links"><a href="https://www.instagram.com/polardrinks3/" target="_blank" rel="noopener">@polardrinks3</a><span>•</span><a href="https://wa.me/5515996215800" target="_blank" rel="noopener">WhatsApp</a></div>
+    <small>© <span id="year"></span> Polar Drinks</small>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
